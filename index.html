@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Geografia: Exploração do Mundo</title>
+
+  <!-- Preconnect + Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Poppins (texto) + Merriweather (títulos) -->
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#3265c5;
+      --primary-dark:#274a96;
+      --accent:#219db3;
+      --card:#f7fbff;
+      --text:#1f2933;
+    }
+
+    /* Reset simples */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+
+    body{
+      font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color:var(--text);
+      line-height:1.6;
+      background-image: url("https://img.freepik.com/fotos-premium/bangkok-tailandia-15-de-dezembro-de-2021-lupa-no-antigo-mapa-do-mundo-vintage_622428-1130.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding-bottom:40px;
+    }
+
+    /* Conteúdo central com fundo claro para legibilidade */
+    .page {
+      max-width:1100px;
+      margin:28px auto;
+      padding:28px;
+      background: rgba(255,255,255,0.95);
+      border-radius:12px;
+      box-shadow:0 8px 30px rgba(20,30,50,0.18);
+    }
+
+    header{
+      text-align:center;
+      padding:22px 12px;
+      background: linear-gradient(135deg,var(--primary),var(--primary-dark));
+      color:white;
+      border-radius:10px;
+      margin-bottom:22px;
+      box-shadow:0 6px 18px rgba(39,74,150,0.25);
+    }
+
+    header h1{
+      font-family: "Merriweather", serif;
+      font-weight:700;
+      font-size:2.4rem;
+      letter-spacing:0.6px;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.15);
+      margin-bottom:6px;
+    }
+
+    header p.lead{
+      font-size:0.95rem;
+      opacity:0.95;
+      font-weight:600;
+    }
+
+    nav{
+      margin-top:10px;
+    }
+
+    nav a{
+      color:rgba(255,255,255,0.92);
+      text-decoration:none;
+      margin:0 10px;
+      font-weight:600;
+      font-size:0.95rem;
+      transition:color .2s, transform .15s;
+    }
+    nav a:hover, nav a:focus{ color: #ffdd57; transform: translateY(-2px)}
+
+    main{padding:6px 2px;}
+
+    section{margin:18px 0;}
+
+    h2{
+      font-family:"Merriweather", serif;
+      color:var(--primary-dark);
+      font-size:1.6rem;
+      margin-bottom:12px;
+      letter-spacing:0.4px;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    /* Introdução */
+    .introducao{
+      background: linear-gradient(180deg,var(--primary), #2f5db8);
+      color:white;
+      padding:18px;
+      border-radius:10px;
+      text-align:left;
+    }
+
+    .introducao h2{ color: #fff; font-size:1.5rem; font-family:"Merriweather", serif}
+    .introducao p{ font-size:1rem; font-family:"Poppins", sans-serif; line-height:1.65 }
+
+    /* Cards / tópicos */
+    .card{
+      background: linear-gradient(180deg,var(--accent), #1f9aa1);
+      color:white;
+      border-radius:10px;
+      padding:14px;
+      margin-top:14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .card:hover{ transform: translateY(-6px); box-shadow: 0 18px 30px rgba(20,30,50,0.12) }
+
+    .card h3{
+      font-family:"Merriweather", serif;
+      margin-bottom:6px;
+      font-size:1.15rem;
+    }
+
+    .card p{ font-size:0.98rem }
+
+    .card-topico{
+      background:var(--card);
+      border-left:6px solid var(--primary);
+      padding:16px;
+      margin-bottom:14px;
+      border-radius:8px;
+      transition: background .18s, transform .18s;
+    }
+    .card-topico:hover{ background: #eef6ff; transform: translateY(-4px) }
+
+    .card-topico h3{ font-family:"Merriweather", serif; font-size:1.1rem; margin-bottom:8px }
+    .card-topico p{ font-size:1.02rem; color:var(--text) }
+
+    /* imagens responsivas */
+    img.responsive {
+      display:block;
+      max-width:100%;
+      height:auto;
+      border-radius:6px;
+      margin-top:10px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+    }
+
+    /* Botões */
+    .btn {
+      display:inline-block;
+      padding:10px 18px;
+      background:var(--primary);
+      color:white;
+      border-radius:8px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      font-family:"Poppins",sans-serif;
+      transition: transform .12s, background .12s, box-shadow .12s;
+      box-shadow: 0 6px 18px rgba(39,74,150,0.12);
+    }
+    .btn:hover{ transform: translateY(-3px); background: var(--primary-dark) }
+    .btn:focus{ outline:3px solid rgba(50,101,197,0.18) }
+
+    /* Quiz */
+    .quiz-container{ display:none; text-align:center; margin-top:14px }
+    .quiz-buttons { margin-top:12px }
+    .quiz-buttons button{ display:block; margin:10px auto; width:220px }
+
+    .correct{ background:#2ecc71 !important }
+    .wrong{ background:#e74c3c !important }
+
+    /* Rodapé */
+    footer{
+      text-align:center;
+      padding:14px 10px;
+      margin-top:18px;
+      color:#fff;
+      background: linear-gradient(135deg,var(--primary-dark), var(--primary));
+      border-radius:8px;
+      font-size:0.95rem;
+    }
+
+    /* imagens laterais (escondidas em telas pequenas) */
+    .imagem-lateral{ position:fixed; top:50%; transform:translateY(-50%); width:160px; height:auto; z-index:0; opacity:0.14; pointer-events:none }
+    .imagem-esquerda { left:8px }
+    .imagem-direita { right:8px }
+    @media (max-width:900px){ .imagem-lateral{ display:none } .page{ margin:12px;padding:16px } header h1{font-size:1.9rem} }
+
+    /* Tipografia extra: pequenos estilos para deixar mais "bonito" */
+    h1,h2,h3 { text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased }
+    p { font-family: "Poppins", sans-serif; color: #1f2933 }
+    strong{ font-weight:700 }
+
+  </style>
+</head>
+<body>
+  <!-- opções decorativas (opcional) -->
+  <img src="https://img.freepik.com/fotos-gratis/antigo-mapa-mundo_23-2148269535.jpg" alt="" class="imagem-lateral imagem-esquerda" />
+  <img src="https://img.freepik.com/fotos-gratis/antigo-mapa-mundo_23-2148269535.jpg" alt="" class="imagem-lateral imagem-direita" />
+
+  <div class="page" role="main">
+    <header>
+      <h1>Geografia: Exploração do Mundo</h1>
+      <p class="lead">Aprenda sobre continentes, biomas, climas e curiosidades do nosso planeta</p>
+      <nav aria-label="Navegação principal">
+        <a href="#introducao">Introdução</a>
+        <a href="#geografos">Geógrafos</a>
+        <a href="#mundo">Mundo</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#curiosidades">Curiosidades</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Introdução -->
+      <section id="introducao" class="introducao" aria-labelledby="intro-title">
+        <h2 id="intro-title">Introdução à Geografia</h2>
+        <p>Geografia é a ciência que estuda a relação entre o homem e o meio ambiente, incluindo aspectos físicos — como relevo e clima — e humanos — como populações e atividades econômicas. A Geografia busca compreender como os espaços se formam, se organizam e se transformam ao longo do tempo, considerando dinâmicas naturais e sociais.</p>
+
+        <div class="card" aria-labelledby="depoimento-title">
+          <h3 id="depoimento-title">Depoimento da Professora Roselândia Cunha</h3>
+          <p>"A escolha do curso de Geografia foi motivada pela acessibilidade, pois minha família morava no interior e o deslocamento se tornava difícil ... A Geografia nos faz enxergar um mundo, desperta o senso crítico dos fenômenos mundiais, enfim, a Geografia é essencial para a formação humana."</p>
+        </div>
+      </section>
+
+      <!-- Geógrafos -->
+      <section id="geografos" class="topicos" aria-labelledby="geo-title">
+        <h2 id="geo-title">Geógrafos Famosos</h2>
+
+        <article class="card-topico" aria-labelledby="humboldt">
+          <h3 id="humboldt">Alexander von Humboldt</h3>
+          <p>Considerado o pai da Geografia moderna, Humboldt explorou o mundo e publicou vastas obras sobre as relações entre os seres humanos e o ambiente, especialmente a conexão entre clima e vegetação.</p>
+          <img class="responsive" src="https://wp-content.amenteemaravilhosa.com.br/2021/02/alexander-von-humboldt.png" height="250" width="300" alt="Retrato de Alexander von Humboldt">
+        </article>
+
+        <article class="card-topico" aria-labelledby="harvey">
+          <h3 id="harvey">David Harvey</h3>
+          <p>Harvey é um dos geógrafos contemporâneos mais influentes. Suas pesquisas abordam a geografia social, economia política e críticas ao capitalismo.</p>
+          <img class="responsive" src="data:image/jpeg;base64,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" width="250" height="350" alt="Retrato de David Harvey">
+        </article>
+      </section>
+
+      <!-- Mundo da Geografia -->
+      <section id="mundo" class="topicos" aria-labelledby="mundo-title">
+        <h2 id="mundo-title">O Mundo da Geografia</h2>
+
+        <article class="card-topico" aria-labelledby="fisicos-hum">
+          <h3 id="fisicos-hum">Aspectos Físicos e Humanos</h3>
+          <p>A Geografia divide-se entre geografia física (relevo, clima, biomas) e geografia humana (cidades, economia e cultura).</p>
+          <img class="responsive" src="https://s3.static.brasilescola.uol.com.br/be/2025/05/capa-geografia-brasilwebp.webp" alt="Mapa ilustrativo">
+        </article>
+
+        <article class="card-topico" aria-labelledby="espaco">
+          <h3 id="espaco">Espaço Geográfico</h3>
+          <p>O espaço geográfico é o lugar onde ocorrem as interações entre sociedade e natureza — sempre em transformação.</p>
+          <img class="responsive" src="https://cdn.blog.estrategiavestibulares.com.br/vestibulares/wp-content/uploads/2021/05/agustin-diaz-gargiulo-7F65HDP0-E0-unsplash.jpg" alt="Ilustração do espaço geográfico">
+        </article>
+      </section>
+
+      <!-- Continentes e Climas -->
+      <section class="topicos" aria-labelledby="cont-clima">
+        <h2 id="cont-clima">Continentes e Climas</h2>
+
+        <article class="card-topico">
+          <h3>Continentes</h3>
+          <p>O mundo é dividido em continentes, cada um com características físicas e culturais próprias.</p>
+          <img class="responsive" src="https://t1.uc.ltmcdn.com/pt/posts/9/8/9/quais_sao_os_continentes_10989_600.jpg" alt Mapa dos continentes ></article><class="card-topico">
+          <h3>Climas</h3>
+          <p>Os climas (equatorial, tropical, temperado, polar, etc.) determinam vegetação, modos de vida e uso do solo.</p>
+          <img class="responsive" src="https://st4.depositphotos.com/1653005/20976/i/450/depositphotos_209764220-stock-photo-weather-background-various-weather-bright.jpg" width="700" height="650" alt="Mapa climático">
+        </article>
+      </section>
+
+      <!-- Biomas -->
+      <section class="topicos" aria-labelledby="biomas">
+        <h2 id="biomas">Biomas</h2>
+
+        <article class="card-topico">
+          <h3>Amazônia</h3>
+          <p>A Amazônia é o maior bioma tropical do planeta, essencial para a biodiversidade e o clima global.</p>
+          <img class="responsive" src="https://image.disparada.com.br/wp-content/uploads/2023/08/04185816/Cupula-da-Amazonia.jpg" alt="Mapa da Amazônia">
+        </article>
+
+        <article class="card-topico">
+          <h3>Deserto do Saara</h3>
+          <p>O Saara é o maior deserto quente do mundo, com clima árido e grandes variações diurnas de temperatura.</p>
+          <img class="responsive" src="https://tudoraposa.com.br/wp-content/uploads/2024/07/Deserto-do-Saara-3.webp" alt="Paisagem do Saara">
+        </article>
+      </section>
+
+      <!-- Rios e Montanhas -->
+      <section class="topicos" aria-labelledby="rios-mont">
+        <h2 id="rios-mont">Rios e Montanhas</h2>
+
+        <article class="card-topico">
+          <h3>Rio Amazonas</h3>
+          <p>O Amazonas é o maior rio em volume de água, com papel central nos ciclos hidrológicos e na biodiversidade.</p>
+          <img class="responsive" src="https://static.vecteezy.com/ti/fotos-gratis/t1/39860873-ai-gerado-tropical-rio-fluxo-atraves-a-selva-floresta-as-por-do-sol-ou-nascer-do-sol-amazonas-rio-fluindo-dentro-foto.jpg" alt="Rio Amazonas">
+        </article>
+
+        <article class="card-topico">
+          <h3>Himalaia</h3>
+          <p>O Himalaia abriga os picos mais altos do planeta, incluindo o Monte Everest.</p>
+          <img class="responsive" src="https://imgproxy.natucate.com/ZeD1M8UOnEA060H1as2uyr9_DrG7nGESYiGc-hK2CPM/rs:fill/g:ce/w:1780/h:1001/aHR0cHM6Ly93d3cubmF0dWNhdGUuY29tL21lZGlhL3BhZ2VzL2Jsb2cvcmF0Z2ViZXIvMmQ4NTlmMTYtZWFlNi00ZGQ2LWFjMDEtM2I1NGYxZDZmYTg2LzExYTI1M2ZhZjAtMTY3OTQ4NTkxMi9ibG9nLXJhdGdlYmVyLW5lcGFsLWhpbWFsYXlhLXNvbm5lLWJlcmdlLW5hdHVjYXRlLmpwZw" alt="Montanhas do Himalaia">
+        </article>
+      </section>
+
+      <!-- Pontos Turísticos -->
+      <section class="topicos" aria-labelledby="pontos-tur">
+        <h2 id="pontos-tur">Pontos Turísticos ao Redor do Mundo</h2>
+
+        <article class="card-topico">
+          <h3>Grande Muralha da China</h3>
+          <p>Uma construção monumental com milhares de quilômetros, símbolo da história chinesa.</p>
+          <img class="responsive" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiWx83UG7fhamhhwKaQ4aSQCMg3ysDOiIhwg&s" width="700" height="650" alt="Grande Muralha da China">
+        </article>
+
+        <article class="card-topico">
+          <h3>Cristo Redentor</h3>
+          <p>Símbolo do Rio de Janeiro e do Brasil, uma das novas sete maravilhas do mundo.</p>
+          <img class="responsive" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqDv8eZArJkeZNNNhbA9Q_XzCNTxBut0ZMMw&s" width="700" height="650" alt="Cristo Redentor">
+        </article>
+      </section>
+
+      <!-- Efeito Estufa e Ozônio -->
+      <section class="topicos" aria-labelledby="estufa-ozonio">
+        <h2 id="estufa-ozonio">Efeito Estufa e Camada de Ozônio</h2>
+
+        <article class="card-topico">
+          <h3>Efeito Estufa</h3>
+          <p>Processo natural intensificado por emissões humanas — responsável pelo aquecimento global contemporâneo.</p>
+          <img class="responsive" src="https://escolaeducacao.com.br/wp-content/uploads/2018/11/como-funciona-o-efeito-estufa.jpg" alt="Ilustração do efeito estufa
+        </article>
+        <article class="card-topico">
+          <h3>Camada de Ozônio</h3>
+          <p>A camada de ozônio filtra radiação UV; sua degradação traz riscos à saúde e ao ambiente.</p>
+          <img class="responsive" src="https://static.todamateria.com.br/upload/bu/ra/buracocamadadeozonio.jpg" alt="Ilustração camada de ozônio">
+        </article>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vídeo Incorporado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 0;amorsgttuffakjgty
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .video-container {
+      position: relative;
+      width: 80%;
+      max-width: 800px;
+      aspect-ratio: 16/9; /* Mantém proporção do vídeo */
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="video-container">
+    <iframe src="https://www.youtube.com/embed/DgiHWlMn3sg"
+            title="YouTube video player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+    </iframe>
+  </div>
+</body>
+</html>
+      <p>&copy; 2025 Geografia — site inspirado nos professores Roselândia Cunha, Lucas Ferreira, Gabriele Cunha e Maria Gomes. Desenvolvido por Thaíssa Marinho e João Paulo Alves.</p>
+    </footer>
+  </div>
+
+ 
